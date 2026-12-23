@@ -11,6 +11,11 @@ const providerFields = {
   shortBio: Joi.string().trim().allow("").max(1500),
   fullBio: Joi.string().trim().allow("").max(1500),
   longBio: Joi.string().trim().allow("").max(1500),
+  bookingUrl: Joi.string()
+    .trim()
+    .uri({ scheme: ["http", "https"] })
+    .allow("")
+    .max(2000),
   profileImageUrl: Joi.alternatives().try(
     Joi.string().uri(),
     Joi.string().valid(""),
@@ -39,6 +44,7 @@ export const createProviderSchema = Joi.object({
   shortBio: providerFields.shortBio,
   fullBio: providerFields.fullBio,
   longBio: providerFields.longBio,
+  bookingUrl: providerFields.bookingUrl,
   profileImageUrl: providerFields.profileImageUrl,
   email: providerFields.email,
   phone: providerFields.phone,
@@ -64,6 +70,7 @@ export const updateProviderSchema = Joi.object({
   shortBio: providerFields.shortBio,
   fullBio: providerFields.fullBio,
   longBio: providerFields.longBio,
+  bookingUrl: providerFields.bookingUrl,
   profileImageUrl: providerFields.profileImageUrl,
   email: providerFields.email,
   phone: providerFields.phone,
