@@ -56,6 +56,12 @@ const providerSchema = new mongoose.Schema(
       default: "",
       maxlength: 1500,
     },
+    bookingUrl: {
+      type: String,
+      trim: true,
+      default: "",
+      maxlength: 2000,
+    },
     profileImageUrl: {
       type: String,
       trim: true,
